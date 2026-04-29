@@ -31,6 +31,11 @@ export default function FeedbackSection({
       <motion.textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && e.ctrlKey) {
+            e.preventDefault();
+          }
+        }}
         className="w-full h-32 glass-panel rounded-lg p-3 text-on-surface placeholder:text-stone-600 focus:outline-none focus:ring-1 focus:ring-[#D4AF37] border-0 transition-all resize-none"
         placeholder="Share your legendary thoughts..."
         whileFocus={{ scale: 1.01, boxShadow: "0 0 20px rgba(212,175,55,0.1)" }}

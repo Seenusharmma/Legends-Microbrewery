@@ -54,7 +54,8 @@ export default function Home() {
     setRatings((prev) => ({ ...prev, [key]: rating }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
     setShowModal(true);
     setFormData({
       name: "",
@@ -89,12 +90,13 @@ export default function Home() {
       <div className="bg-background text-on-background font-body-md min-h-screen">
         <TopNav />
         <HeroSection />
-        <motion.main
+        <motion.form
           className="relative z-20 -mt-10 px-6 space-y-6"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
+          onSubmit={handleSubmit}
         >
           <motion.div variants={cardVariants}>
             <GuestCredentials
@@ -119,9 +121,9 @@ export default function Home() {
             />
           </motion.div>
           <motion.div variants={cardVariants}>
-            <SubmitButton onSubmit={handleSubmit} />
+            <SubmitButton />
           </motion.div>
-        </motion.main>
+        </motion.form>
         <SuccessModal isOpen={showModal} onClose={() => setShowModal(false)} />
         <Footer />
       </div>
