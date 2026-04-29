@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import RatingItem from "./RatingItem";
 
 interface RatingGridProps {
@@ -15,10 +16,22 @@ export default function RatingGrid({
   onChange,
 }: RatingGridProps) {
   return (
-    <div className="glass-panel rounded-xl p-6 shadow-burgundy space-y-6">
-      <h3 className="font-headline-md text-xl text-[#D4AF37] text-center">
+    <motion.div
+      className="glass-panel rounded-xl p-6 shadow-burgundy space-y-6"
+      initial={{ opacity: 0, scale: 0.98 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
+      <motion.h3
+        className="font-headline-md text-xl text-[#D4AF37] text-center"
+        initial={{ opacity: 0, y: -10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.2, duration: 0.4 }}
+      >
         Rate the Experience
-      </h3>
+      </motion.h3>
       <div className="space-y-6">
         {ratings.map(({ key, label }) => (
           <RatingItem
@@ -29,6 +42,6 @@ export default function RatingGrid({
           />
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }

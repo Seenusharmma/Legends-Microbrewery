@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import TopNav from "./components/TopNav";
 import HeroSection from "./components/HeroSection";
 import GuestCredentials from "./components/GuestCredentials";
@@ -8,8 +9,23 @@ import RatingGrid from "./components/RatingGrid";
 import FeedbackSection from "./components/FeedbackSection";
 import SubmitButton from "./components/SubmitButton";
 import SuccessModal from "./components/SuccessModal";
-import BottomNav from "./components/BottomNav";
 import Footer from "./components/Footer";
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.15 },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
+  },
+};
 
 export default function Home() {
   const [formData, setFormData] = useState({
@@ -40,6 +56,20 @@ export default function Home() {
 
   const handleSubmit = () => {
     setShowModal(true);
+    setFormData({
+      name: "",
+      phone: "",
+      partySize: "",
+      tableNumber: "",
+      feedback: "",
+    });
+    setRatings({
+      foodQuality: 0,
+      drinkQuality: 0,
+      serviceQuality: 0,
+      employeesBehavior: 0,
+      comfortAmbience: 0,
+    });
   };
 
   const ratingCategories = [
@@ -56,30 +86,43 @@ export default function Home() {
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet"
       />
-      <div className="bg-background text-on-background font-body-md min-h-screen pb-32">
+      <div className="bg-background text-on-background font-body-md min-h-screen">
         <TopNav />
         <HeroSection />
-        <main className="relative z-20 -mt-10 px-6 space-y-6">
-          <GuestCredentials
-            name={formData.name}
-            phone={formData.phone}
-            partySize={formData.partySize}
-            tableNumber={formData.tableNumber}
-            onChange={handleInputChange}
-          />
-          <RatingGrid
-            ratings={ratingCategories}
-            values={ratings}
-            onChange={handleRatingChange}
-          />
-          <FeedbackSection
-            value={formData.feedback}
-            onChange={(value) => handleInputChange("feedback", value)}
-          />
-          <SubmitButton onSubmit={handleSubmit} />
-        </main>
+        <motion.main
+          className="relative z-20 -mt-10 px-6 space-y-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+        >
+          <motion.div variants={cardVariants}>
+            <GuestCredentials
+              name={formData.name}
+              phone={formData.phone}
+              partySize={formData.partySize}
+              tableNumber={formData.tableNumber}
+              onChange={handleInputChange}
+            />
+          </motion.div>
+          <motion.div variants={cardVariants}>
+            <RatingGrid
+              ratings={ratingCategories}
+              values={ratings}
+              onChange={handleRatingChange}
+            />
+          </motion.div>
+          <motion.div variants={cardVariants}>
+            <FeedbackSection
+              value={formData.feedback}
+              onChange={(value) => handleInputChange("feedback", value)}
+            />
+          </motion.div>
+          <motion.div variants={cardVariants}>
+            <SubmitButton onSubmit={handleSubmit} />
+          </motion.div>
+        </motion.main>
         <SuccessModal isOpen={showModal} onClose={() => setShowModal(false)} />
-        <BottomNav />
         <Footer />
       </div>
     </>

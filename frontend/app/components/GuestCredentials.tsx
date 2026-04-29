@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 interface GuestCredentialsProps {
   name: string;
   phone: string;
@@ -13,63 +17,64 @@ export default function GuestCredentials({
   tableNumber,
   onChange,
 }: GuestCredentialsProps) {
+  const fieldAnimations = [
+    { field: "name", label: "NAME", type: "text", placeholder: "Lord/Lady Archibald", value: name, delay: 0.3 },
+    { field: "phone", label: "MOBILE NUMBER", type: "tel", placeholder: "+44 ••• ••• •••", value: phone, delay: 0.4 },
+  ];
+
+  const gridAnimations = [
+    { field: "partySize", label: "PARTY SIZE", type: "number", placeholder: "2", value: partySize, delay: 0.5 },
+    { field: "tableNumber", label: "TABLE", type: "text", placeholder: "B-12", value: tableNumber, delay: 0.6 },
+  ];
+
+  const InputField = ({ field, label, type, placeholder, value, delay }: { field: string; label: string; type: string; placeholder: string; value: string; delay: number }) => (
+    <motion.div
+      className="relative"
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay, duration: 0.4 }}
+    >
+      <label className="block font-label-sm text-[#D4AF37] mb-1">{label}</label>
+      <motion.input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(field, e.target.value)}
+        className="input-underline w-full py-2 text-on-surface placeholder:text-stone-600 font-body-md focus:outline-none"
+        placeholder={placeholder}
+        whileFocus={{ scale: 1.01 }}
+        transition={{ duration: 0.2 }}
+      />
+    </motion.div>
+  );
+
   return (
-    <div className="glass-panel rounded-xl p-6 shadow-burgundy">
-      <h3 className="font-headline-md text-xl text-[#D4AF37] mb-6">
+    <motion.div
+      className="glass-panel rounded-xl p-6 shadow-burgundy"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
+      <motion.h3
+        className="font-headline-md text-xl text-[#D4AF37] mb-6"
+        initial={{ opacity: 0, x: -20 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.2, duration: 0.4 }}
+      >
         Guest Credentials
-      </h3>
+      </motion.h3>
       <div className="space-y-6">
-        <div className="relative">
-          <label className="block font-label-sm text-[#D4AF37] mb-1">
-            NAME
-          </label>
-          <input
-            type="text"
-            value={name}
-            onChange={(e) => onChange("name", e.target.value)}
-            className="input-underline w-full py-2 text-on-surface placeholder:text-stone-600 font-body-md focus:outline-none"
-            placeholder="Lord/Lady Archibald"
-          />
-        </div>
-        <div className="relative">
-          <label className="block font-label-sm text-[#D4AF37] mb-1">
-            MOBILE NUMBER
-          </label>
-          <input
-            type="tel"
-            value={phone}
-            onChange={(e) => onChange("phone", e.target.value)}
-            className="input-underline w-full py-2 text-on-surface placeholder:text-stone-600 font-body-md focus:outline-none"
-            placeholder="+44 ••• ••• •••"
-          />
-        </div>
+        {fieldAnimations.map((field) => (
+          <InputField key={field.field} {...field} />
+        ))}
         <div className="grid grid-cols-2 gap-6">
-          <div className="relative">
-            <label className="block font-label-sm text-[#D4AF37] mb-1">
-              PARTY SIZE
-            </label>
-            <input
-              type="number"
-              value={partySize}
-              onChange={(e) => onChange("partySize", e.target.value)}
-              className="input-underline w-full py-2 text-on-surface placeholder:text-stone-600 font-body-md focus:outline-none"
-              placeholder="2"
-            />
-          </div>
-          <div className="relative">
-            <label className="block font-label-sm text-[#D4AF37] mb-1">
-              TABLE
-            </label>
-            <input
-              type="text"
-              value={tableNumber}
-              onChange={(e) => onChange("tableNumber", e.target.value)}
-              className="input-underline w-full py-2 text-on-surface placeholder:text-stone-600 font-body-md focus:outline-none"
-              placeholder="B-12"
-            />
-          </div>
+          {gridAnimations.map((field) => (
+            <InputField key={field.field} {...field} />
+          ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
