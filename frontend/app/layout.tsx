@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
-import { Playwrite_GB_S, Montserrat } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 
-const playwrite = Playwrite_GB_S({
-  variable: "--font-playwrite",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
   title: "Legends Microbrewery",
-  description: "Share your feedback with Legends Microbrewery",
+  description: "Tell us about your experience in the Great Hall.",
 };
 
 export default function RootLayout({
@@ -24,9 +25,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playwrite.variable} ${montserrat.variable} h-full antialiased`}
+      className={`dark ${playfair.variable} ${inter.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-screen">{children}</body>
     </html>
   );
 }
